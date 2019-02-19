@@ -1,5 +1,5 @@
-# JS=LOVE
-Just discovered a great use for self-executing functions: to declare a bunch of related constants!
+# js=(()=>'love')()
+Just found a great use for self-executing functions: to declare a bunch of related constants!
 
 Let's say you have an object `Foo` with a property `type` which can be either `FOOS`, `FOOZ` or (as @plrenaudin likes to say) `FUSS`. A typical implementation would be:
 ```
@@ -32,10 +32,11 @@ In client code, you can now `import { types } from './foo'`, then use the list w
 
 This pattern is even more useful when you need to add more domain value lists to the same file, example `kind` which can be `BAR`, `BAZ` or even `FOOS`. What we typically do in that case (without this pattern) is to prepend with `TYPE_` and `KIND_`, as in `TYPE_FOOS` & `KIND_FOOS` to differentiate `FOOS`. Well, not with this pattern which cleanly adds:
 ```
+...
 const kinds = (() => {
   const BAR = 'BAR';
   const BAZ = 'BAZ';
-  const FOOS = 'FOOS';
+  const FOOS = types.FOOS;
   return {
     BAR, BAZ, FOOS,
     all: [BAR, BAZ, FOOS]
